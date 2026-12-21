@@ -1,0 +1,11 @@
+const h=document.getElementById('topo');let y=scrollY;
+addEventListener('scroll',()=>{const n=scrollY;h.classList.toggle('rolou',n>40);h.classList.toggle('oculto',n>y&&n>160);y=n},{passive:true});
+document.querySelectorAll('[data-tipo]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('tipo').value=a.dataset.tipo}));
+const lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');
+document.querySelectorAll('.galeria button').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');lbi.src=i.src;lbi.alt=i.alt;lb.hidden=false}));
+lb.addEventListener('click',()=>lb.hidden=true);
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+const data=f.get('data')?new Date(f.get('data')+'T12:00').toLocaleDateString('pt-BR'):'a definir';
+const msg=`Olá! Sou ${f.get('nome')}. Quero um orçamento do Rustic House para ${f.get('tipo')||'um evento'}, data pretendida: ${data}, convidados: ${f.get('convidados')||'a definir'}. Pode me passar as informações?`;
+open('https://wa.me/5522999117709?text='+encodeURIComponent(msg),'_blank')});
